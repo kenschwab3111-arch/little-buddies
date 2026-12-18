@@ -12,11 +12,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build debug APK
-        working-directory: project/android
+        working-directory: project/little-buddies-android/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: little-buddies-debug-apk
-          path: project/android/app/build/outputs/apk/debug/*.apk
+          path: project/little-buddies-android/android/app/build/outputs/apk/debug/*.apk
