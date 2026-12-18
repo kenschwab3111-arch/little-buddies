@@ -11,6 +11,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Capacitor dependencies
+        working-directory: project/little-buddies-android
+        run: |
+          npm install
+          npx cap sync android
       - name: Build debug APK
         working-directory: project/little-buddies-android/android
         run: |
